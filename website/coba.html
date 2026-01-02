@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack & Queue - Panduan Interaktif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151b38;
+            --accent-stack: #ff6b6b;
+            --accent-queue: #4ecdc4;
+            --text-primary: #e8eaf6;
+            --text-secondary: #9fa8da;
+            --code-bg: #1a1f3a;
+            --border: #2a3359;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 107, 0.1), transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(78, 205, 196, 0.1), transparent 50%);
+            z-index: 0;
+        }
+
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-stack), var(--accent-queue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-stack), var(--accent-queue));
+            opacity: 0.6;
+        }
+
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+        }
+
+        .icon-stack {
+            background: linear-gradient(135deg, var(--accent-stack), #ff8787);
+        }
+
+        .icon-queue {
+            background: linear-gradient(135deg, var(--accent-queue), #6eddd5);
+        }
+
+        .dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .analogy-box {
+            background: var(--code-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-stack);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .analogy-box.queue {
+            border-left-color: var(--accent-queue);
+        }
+
+        .analogy-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .analogy-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--accent-stack);
+        }
+
+        .analogy-box.queue .analogy-title {
+            color: var(--accent-queue);
+        }
+
+        .visual-demo {
+            background: var(--code-bg);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .stack-visual, .queue-visual {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 300px;
+            gap: 10px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .queue-visual {
+            align-items: center;
+            flex-direction: row;
+        }
+
+        .stack-item, .queue-item {
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-stack), #ff8787);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .queue-item {
+            background: linear-gradient(135deg, var(--accent-queue), #6eddd5);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--accent-stack), #ff8787);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .queue-btn {
+            background: linear-gradient(135deg, var(--accent-queue), #6eddd5);
+        }
+
+        .queue-btn:hover {
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.5);
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .code-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--accent-stack);
+            font-weight: 700;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 2px solid var(--accent-stack);
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        code {
+            color: var(--text-primary);
+        }
+
+        .keyword { color: #ff6b6b; }
+        .type { color: #4ecdc4; }
+        .function { color: #ffe66d; }
+        .comment { color: #9fa8da; font-style: italic; }
+        .string { color: #95e1d3; }
+        .number { color: #ffa07a; }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: var(--code-bg);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--bg-primary);
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .highlight-stack {
+            color: var(--accent-stack);
+            font-weight: 700;
+        }
+
+        .highlight-queue {
+            color: var(--accent-queue);
+            font-weight: 700;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-stack);
+            margin: 20px 0;
+        }
+
+        .info-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 5px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .label-stack {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--accent-stack);
+        }
+
+        .label-queue {
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--accent-queue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .dual-column {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .stack-visual, .queue-visual {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>STACK & QUEUE</h1>
+        <p class="subtitle">Struktur Data Fundamental dalam C++</p>
+    </header>
+
+    <div class="container">
+        <!-- Introduction -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-stack">📚</span>
+                Pengenalan
+            </h2>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                Stack dan Queue adalah dua struktur data linear fundamental yang mengatur data dengan aturan akses berbeda. 
+                Keduanya sangat penting dalam algoritma, sistem operasi, dan berbagai aplikasi pemrograman.
+            </p>
+            <div class="info-card">
+                <h3>Mengapa Penting?</h3>
+                <p>
+                    Stack digunakan dalam: rekursi, undo/redo, parser ekspresi, navigasi browser (back/forward). 
+                    Queue digunakan dalam: task scheduling, BFS (Breadth-First Search), printer spooling, sistem antrian.
+                </p>
+            </div>
+        </div>
+
+        <!-- Analogies -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-stack">🎯</span>
+                Analogi Kehidupan Nyata
+            </h2>
+            <div class="dual-column">
+                <div class="analogy-box">
+                    <div class="analogy-title">🥞 STACK: Tumpukan Piring</div>
+                    <p style="margin-bottom: 15px;">
+                        Bayangkan kamu menumpuk piring setelah dicuci. Piring yang terakhir ditaruh di atas 
+                        akan menjadi piring pertama yang diambil.
+                    </p>
+                    <div class="label label-stack">LIFO</div>
+                    <div class="label label-stack">Last In, First Out</div>
+                    <p style="margin-top: 20px; color: var(--text-secondary);">
+                        <strong>Contoh lain:</strong> Tumpukan buku, kartu, atau fungsi dalam program yang memanggil fungsi lain (call stack).
+                    </p>
+                </div>
+
+                <div class="analogy-box queue">
+                    <div class="analogy-title">👥 QUEUE: Antrian Bank</div>
+                    <p style="margin-bottom: 15px;">
+                        Bayangkan antrian di bank atau kasir. Orang yang datang pertama akan dilayani pertama. 
+                        Orang baru masuk dari belakang antrian.
+                    </p>
+                    <div class="label label-queue">FIFO</div>
+                    <div class="label label-queue">First In, First Out</div>
+                    <p style="margin-top: 20px; color: var(--text-secondary);">
+                        <strong>Contoh lain:</strong> Antrian printer, sistem ticketing, CPU task scheduling.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stack Visualization -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-stack">📊</span>
+                Visualisasi STACK
+            </h2>
+            <div class="visual-demo">
+                <h3 style="margin-bottom: 20px; color: var(--accent-stack);">Interaktif: Mainkan dengan Stack!</h3>
+                <div class="stack-visual" id="stackVisual"></div>
+                <div class="controls">
+                    <button onclick="pushStack()">PUSH (Tambah)</button>
+                    <button onclick="popStack()">POP (Hapus)</button>
+                    <button onclick="peekStack()">PEEK (Lihat Top)</button>
+                    <button onclick="clearStack()">CLEAR (Kosongkan)</button>
+                </div>
+                <p id="stackInfo" style="margin-top: 20px; font-family: 'Space Mono', monospace; font-size: 1.1rem;"></p>
+            </div>
+        </div>
+
+        <!-- Queue Visualization -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-queue">📊</span>
+                Visualisasi QUEUE
+            </h2>
+            <div class="visual-demo">
+                <h3 style="margin-bottom: 20px; color: var(--accent-queue);">Interaktif: Mainkan dengan Queue!</h3>
+                <div class="queue-visual" id="queueVisual"></div>
+                <div class="controls">
+                    <button class="queue-btn" onclick="enqueue()">ENQUEUE (Tambah)</button>
+                    <button class="queue-btn" onclick="dequeue()">DEQUEUE (Hapus)</button>
+                    <button class="queue-btn" onclick="frontQueue()">FRONT (Lihat Depan)</button>
+                    <button class="queue-btn" onclick="clearQueue()">CLEAR (Kosongkan)</button>
+                </div>
+                <p id="queueInfo" style="margin-top: 20px; font-family: 'Space Mono', monospace; font-size: 1.1rem;"></p>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon" style="background: linear-gradient(135deg, var(--accent-stack), var(--accent-queue));">⚖️</span>
+                Perbandingan Stack vs Queue
+            </h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Stack</th>
+                        <th>Queue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Prinsip Kerja</strong></td>
+                        <td><span class="highlight-stack">LIFO</span> (Last In, First Out)</td>
+                        <td><span class="highlight-queue">FIFO</span> (First In, First Out)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operasi Insert</strong></td>
+                        <td><span class="highlight-stack">PUSH</span> - menambah di atas</td>
+                        <td><span class="highlight-queue">ENQUEUE</span> - menambah di belakang</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operasi Delete</strong></td>
+                        <td><span class="highlight-stack">POP</span> - menghapus dari atas</td>
+                        <td><span class="highlight-queue">DEQUEUE</span> - menghapus dari depan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Akses Elemen</strong></td>
+                        <td>Hanya elemen <span class="highlight-stack">TOP</span></td>
+                        <td>Hanya elemen <span class="highlight-queue">FRONT</span> dan <span class="highlight-queue">REAR</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Implementasi</strong></td>
+                        <td>Array atau Linked List</td>
+                        <td>Array, Linked List, atau Circular Array</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kompleksitas</strong></td>
+                        <td>O(1) untuk semua operasi utama</td>
+                        <td>O(1) untuk semua operasi utama</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contoh Penggunaan</strong></td>
+                        <td>Function call stack, Undo/Redo, Backtracking</td>
+                        <td>CPU Scheduling, BFS, Print Spooling</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Stack Implementation C++ -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-stack">💻</span>
+                Implementasi STACK dalam C++
+            </h2>
+            
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Stack dengan Array</span>
+                    <button class="copy-btn" onclick="copyCode('stackArrayCode')">📋 Copy</button>
+                </div>
+                <pre id="stackArrayCode"><code><span class="comment">// Implementasi Stack menggunakan Array</span>
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdexcept&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+
+<span class="keyword">class</span> <span class="type">Stack</span> {
+<span class="keyword">private</span>:
+    <span class="type">int</span>* arr;           <span class="comment">// Array untuk menyimpan elemen</span>
+    <span class="type">int</span> top;            <span class="comment">// Index elemen teratas</span>
+    <span class="type">int</span> capacity;       <span class="comment">// Kapasitas maksimum stack</span>
+
+<span class="keyword">public</span>:
+    <span class="comment">// Constructor</span>
+    <span class="function">Stack</span>(<span class="type">int</span> size = <span class="number">100</span>) {
+        arr = <span class="keyword">new</span> <span class="type">int</span>[size];
+        capacity = size;
+        top = <span class="number">-1</span>;  <span class="comment">// Stack kosong</span>
+    }
+
+    <span class="comment">// Destructor</span>
+    ~<span class="function">Stack</span>() {
+        <span class="keyword">delete</span>[] arr;
+    }
+
+    <span class="comment">// Push: Menambah elemen ke atas stack</span>
+    <span class="type">void</span> <span class="function">push</span>(<span class="type">int</span> x) {
+        <span class="keyword">if</span> (<span class="function">isFull</span>()) {
+            <span class="keyword">throw</span> overflow_error(<span class="string">"Stack Overflow! Stack sudah penuh."</span>);
+        }
+        arr[++top] = x;  <span class="comment">// Increment top lalu masukkan elemen</span>
+        cout &lt;&lt; <span class="string">"Pushed "</span> &lt;&lt; x &lt;&lt; <span class="string">" ke stack\n"</span>;
+    }
+
+    <span class="comment">// Pop: Menghapus dan mengembalikan elemen teratas</span>
+    <span class="type">int</span> <span class="function">pop</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Stack Underflow! Stack kosong."</span>);
+        }
+        <span class="type">int</span> value = arr[top--];  <span class="comment">// Ambil elemen lalu decrement top</span>
+        cout &lt;&lt; <span class="string">"Popped "</span> &lt;&lt; value &lt;&lt; <span class="string">" dari stack\n"</span>;
+        <span class="keyword">return</span> value;
+    }
+
+    <span class="comment">// Peek: Melihat elemen teratas tanpa menghapus</span>
+    <span class="type">int</span> <span class="function">peek</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Stack kosong!"</span>);
+        }
+        <span class="keyword">return</span> arr[top];
+    }
+
+    <span class="comment">// isEmpty: Cek apakah stack kosong</span>
+    <span class="type">bool</span> <span class="function">isEmpty</span>() {
+        <span class="keyword">return</span> top == <span class="number">-1</span>;
+    }
+
+    <span class="comment">// isFull: Cek apakah stack penuh</span>
+    <span class="type">bool</span> <span class="function">isFull</span>() {
+        <span class="keyword">return</span> top == capacity - <span class="number">1</span>;
+    }
+
+    <span class="comment">// size: Mengembalikan jumlah elemen dalam stack</span>
+    <span class="type">int</span> <span class="function">size</span>() {
+        <span class="keyword">return</span> top + <span class="number">1</span>;
+    }
+
+    <span class="comment">// display: Menampilkan semua elemen stack</span>
+    <span class="type">void</span> <span class="function">display</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            cout &lt;&lt; <span class="string">"Stack kosong!\n"</span>;
+            <span class="keyword">return</span>;
+        }
+        cout &lt;&lt; <span class="string">"Stack (top ke bottom): "</span>;
+        <span class="keyword">for</span> (<span class="type">int</span> i = top; i &gt;= <span class="number">0</span>; i--) {
+            cout &lt;&lt; arr[i] &lt;&lt; <span class="string">" "</span>;
+        }
+        cout &lt;&lt; <span class="string">"\n"</span>;
+    }
+};
+
+<span class="comment">// Contoh penggunaan</span>
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">Stack</span> stack(<span class="number">5</span>);
+
+    stack.<span class="function">push</span>(<span class="number">10</span>);
+    stack.<span class="function">push</span>(<span class="number">20</span>);
+    stack.<span class="function">push</span>(<span class="number">30</span>);
+    stack.<span class="function">display</span>();
+
+    cout &lt;&lt; <span class="string">"Top element: "</span> &lt;&lt; stack.<span class="function">peek</span>() &lt;&lt; <span class="string">"\n"</span>;
+
+    stack.<span class="function">pop</span>();
+    stack.<span class="function">display</span>();
+
+    cout &lt;&lt; <span class="string">"Stack size: "</span> &lt;&lt; stack.<span class="function">size</span>() &lt;&lt; <span class="string">"\n"</span>;
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Stack dengan Linked List</span>
+                    <button class="copy-btn" onclick="copyCode('stackLinkedCode')">📋 Copy</button>
+                </div>
+                <pre id="stackLinkedCode"><code><span class="comment">// Implementasi Stack menggunakan Linked List</span>
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+
+<span class="comment">// Node untuk Linked List</span>
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="type">int</span> data;
+    <span class="type">Node</span>* next;
+    
+    <span class="function">Node</span>(<span class="type">int</span> val) : data(val), next(<span class="keyword">nullptr</span>) {}
+};
+
+<span class="keyword">class</span> <span class="type">StackLinked</span> {
+<span class="keyword">private</span>:
+    <span class="type">Node</span>* top;  <span class="comment">// Pointer ke elemen teratas</span>
+    <span class="type">int</span> count;   <span class="comment">// Jumlah elemen</span>
+
+<span class="keyword">public</span>:
+    <span class="comment">// Constructor</span>
+    <span class="function">StackLinked</span>() : top(<span class="keyword">nullptr</span>), count(<span class="number">0</span>) {}
+
+    <span class="comment">// Destructor</span>
+    ~<span class="function">StackLinked</span>() {
+        <span class="keyword">while</span> (!<span class="function">isEmpty</span>()) {
+            <span class="function">pop</span>();
+        }
+    }
+
+    <span class="comment">// Push: Menambah elemen ke top</span>
+    <span class="type">void</span> <span class="function">push</span>(<span class="type">int</span> x) {
+        <span class="type">Node</span>* newNode = <span class="keyword">new</span> <span class="type">Node</span>(x);
+        newNode-&gt;next = top;  <span class="comment">// Node baru menunjuk ke top lama</span>
+        top = newNode;         <span class="comment">// Top sekarang adalah node baru</span>
+        count++;
+        cout &lt;&lt; <span class="string">"Pushed "</span> &lt;&lt; x &lt;&lt; <span class="string">" ke stack\n"</span>;
+    }
+
+    <span class="comment">// Pop: Menghapus elemen teratas</span>
+    <span class="type">int</span> <span class="function">pop</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Stack kosong!"</span>);
+        }
+        <span class="type">Node</span>* temp = top;
+        <span class="type">int</span> value = top-&gt;data;
+        top = top-&gt;next;       <span class="comment">// Top bergeser ke node berikutnya</span>
+        <span class="keyword">delete</span> temp;
+        count--;
+        cout &lt;&lt; <span class="string">"Popped "</span> &lt;&lt; value &lt;&lt; <span class="string">" dari stack\n"</span>;
+        <span class="keyword">return</span> value;
+    }
+
+    <span class="comment">// Peek: Lihat elemen teratas</span>
+    <span class="type">int</span> <span class="function">peek</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Stack kosong!"</span>);
+        }
+        <span class="keyword">return</span> top-&gt;data;
+    }
+
+    <span class="comment">// isEmpty: Cek stack kosong</span>
+    <span class="type">bool</span> <span class="function">isEmpty</span>() {
+        <span class="keyword">return</span> top == <span class="keyword">nullptr</span>;
+    }
+
+    <span class="comment">// size: Ukuran stack</span>
+    <span class="type">int</span> <span class="function">size</span>() {
+        <span class="keyword">return</span> count;
+    }
+
+    <span class="comment">// display: Tampilkan stack</span>
+    <span class="type">void</span> <span class="function">display</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            cout &lt;&lt; <span class="string">"Stack kosong!\n"</span>;
+            <span class="keyword">return</span>;
+        }
+        cout &lt;&lt; <span class="string">"Stack: "</span>;
+        <span class="type">Node</span>* current = top;
+        <span class="keyword">while</span> (current != <span class="keyword">nullptr</span>) {
+            cout &lt;&lt; current-&gt;data &lt;&lt; <span class="string">" "</span>;
+            current = current-&gt;next;
+        }
+        cout &lt;&lt; <span class="string">"\n"</span>;
+    }
+};
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">StackLinked</span> stack;
+
+    stack.<span class="function">push</span>(<span class="number">5</span>);
+    stack.<span class="function">push</span>(<span class="number">15</span>);
+    stack.<span class="function">push</span>(<span class="number">25</span>);
+    stack.<span class="function">display</span>();
+
+    stack.<span class="function">pop</span>();
+    stack.<span class="function">display</span>();
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Queue Implementation C++ -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon icon-queue">💻</span>
+                Implementasi QUEUE dalam C++
+            </h2>
+            
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Queue dengan Array</span>
+                    <button class="copy-btn" onclick="copyCode('queueArrayCode')">📋 Copy</button>
+                </div>
+                <pre id="queueArrayCode"><code><span class="comment">// Implementasi Queue menggunakan Array</span>
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdexcept&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+
+<span class="keyword">class</span> <span class="type">Queue</span> {
+<span class="keyword">private</span>:
+    <span class="type">int</span>* arr;
+    <span class="type">int</span> front;        <span class="comment">// Index elemen depan</span>
+    <span class="type">int</span> rear;         <span class="comment">// Index elemen belakang</span>
+    <span class="type">int</span> capacity;     <span class="comment">// Kapasitas maksimum</span>
+    <span class="type">int</span> count;        <span class="comment">// Jumlah elemen saat ini</span>
+
+<span class="keyword">public</span>:
+    <span class="comment">// Constructor</span>
+    <span class="function">Queue</span>(<span class="type">int</span> size = <span class="number">100</span>) {
+        arr = <span class="keyword">new</span> <span class="type">int</span>[size];
+        capacity = size;
+        front = <span class="number">0</span>;
+        rear = <span class="number">-1</span>;
+        count = <span class="number">0</span>;
+    }
+
+    <span class="comment">// Destructor</span>
+    ~<span class="function">Queue</span>() {
+        <span class="keyword">delete</span>[] arr;
+    }
+
+    <span class="comment">// Enqueue: Menambah elemen di belakang</span>
+    <span class="type">void</span> <span class="function">enqueue</span>(<span class="type">int</span> x) {
+        <span class="keyword">if</span> (<span class="function">isFull</span>()) {
+            <span class="keyword">throw</span> overflow_error(<span class="string">"Queue Overflow! Queue sudah penuh."</span>);
+        }
+        rear = (rear + <span class="number">1</span>) % capacity;  <span class="comment">// Circular array</span>
+        arr[rear] = x;
+        count++;
+        cout &lt;&lt; <span class="string">"Enqueued "</span> &lt;&lt; x &lt;&lt; <span class="string">" ke queue\n"</span>;
+    }
+
+    <span class="comment">// Dequeue: Menghapus elemen dari depan</span>
+    <span class="type">int</span> <span class="function">dequeue</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Queue Underflow! Queue kosong."</span>);
+        }
+        <span class="type">int</span> value = arr[front];
+        front = (front + <span class="number">1</span>) % capacity;  <span class="comment">// Circular array</span>
+        count--;
+        cout &lt;&lt; <span class="string">"Dequeued "</span> &lt;&lt; value &lt;&lt; <span class="string">" dari queue\n"</span>;
+        <span class="keyword">return</span> value;
+    }
+
+    <span class="comment">// peek/front: Melihat elemen depan tanpa menghapus</span>
+    <span class="type">int</span> <span class="function">peek</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Queue kosong!"</span>);
+        }
+        <span class="keyword">return</span> arr[front];
+    }
+
+    <span class="comment">// isEmpty: Cek apakah queue kosong</span>
+    <span class="type">bool</span> <span class="function">isEmpty</span>() {
+        <span class="keyword">return</span> count == <span class="number">0</span>;
+    }
+
+    <span class="comment">// isFull: Cek apakah queue penuh</span>
+    <span class="type">bool</span> <span class="function">isFull</span>() {
+        <span class="keyword">return</span> count == capacity;
+    }
+
+    <span class="comment">// size: Mengembalikan jumlah elemen</span>
+    <span class="type">int</span> <span class="function">size</span>() {
+        <span class="keyword">return</span> count;
+    }
+
+    <span class="comment">// display: Menampilkan semua elemen queue</span>
+    <span class="type">void</span> <span class="function">display</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            cout &lt;&lt; <span class="string">"Queue kosong!\n"</span>;
+            <span class="keyword">return</span>;
+        }
+        cout &lt;&lt; <span class="string">"Queue (front ke rear): "</span>;
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; count; i++) {
+            <span class="type">int</span> index = (front + i) % capacity;
+            cout &lt;&lt; arr[index] &lt;&lt; <span class="string">" "</span>;
+        }
+        cout &lt;&lt; <span class="string">"\n"</span>;
+    }
+};
+
+<span class="comment">// Contoh penggunaan</span>
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">Queue</span> queue(<span class="number">5</span>);
+
+    queue.<span class="function">enqueue</span>(<span class="number">10</span>);
+    queue.<span class="function">enqueue</span>(<span class="number">20</span>);
+    queue.<span class="function">enqueue</span>(<span class="number">30</span>);
+    queue.<span class="function">display</span>();
+
+    cout &lt;&lt; <span class="string">"Front element: "</span> &lt;&lt; queue.<span class="function">peek</span>() &lt;&lt; <span class="string">"\n"</span>;
+
+    queue.<span class="function">dequeue</span>();
+    queue.<span class="function">display</span>();
+
+    cout &lt;&lt; <span class="string">"Queue size: "</span> &lt;&lt; queue.<span class="function">size</span>() &lt;&lt; <span class="string">"\n"</span>;
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Queue dengan Linked List</span>
+                    <button class="copy-btn" onclick="copyCode('queueLinkedCode')">📋 Copy</button>
+                </div>
+                <pre id="queueLinkedCode"><code><span class="comment">// Implementasi Queue menggunakan Linked List</span>
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+
+<span class="comment">// Node untuk Linked List</span>
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="type">int</span> data;
+    <span class="type">Node</span>* next;
+    
+    <span class="function">Node</span>(<span class="type">int</span> val) : data(val), next(<span class="keyword">nullptr</span>) {}
+};
+
+<span class="keyword">class</span> <span class="type">QueueLinked</span> {
+<span class="keyword">private</span>:
+    <span class="type">Node</span>* front;  <span class="comment">// Pointer ke elemen depan</span>
+    <span class="type">Node</span>* rear;   <span class="comment">// Pointer ke elemen belakang</span>
+    <span class="type">int</span> count;    <span class="comment">// Jumlah elemen</span>
+
+<span class="keyword">public</span>:
+    <span class="comment">// Constructor</span>
+    <span class="function">QueueLinked</span>() : front(<span class="keyword">nullptr</span>), rear(<span class="keyword">nullptr</span>), count(<span class="number">0</span>) {}
+
+    <span class="comment">// Destructor</span>
+    ~<span class="function">QueueLinked</span>() {
+        <span class="keyword">while</span> (!<span class="function">isEmpty</span>()) {
+            <span class="function">dequeue</span>();
+        }
+    }
+
+    <span class="comment">// Enqueue: Menambah elemen di belakang</span>
+    <span class="type">void</span> <span class="function">enqueue</span>(<span class="type">int</span> x) {
+        <span class="type">Node</span>* newNode = <span class="keyword">new</span> <span class="type">Node</span>(x);
+        
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            front = rear = newNode;  <span class="comment">// Queue kosong, front dan rear sama</span>
+        } <span class="keyword">else</span> {
+            rear-&gt;next = newNode;     <span class="comment">// Tambahkan di belakang</span>
+            rear = newNode;           <span class="comment">// Update rear</span>
+        }
+        count++;
+        cout &lt;&lt; <span class="string">"Enqueued "</span> &lt;&lt; x &lt;&lt; <span class="string">" ke queue\n"</span>;
+    }
+
+    <span class="comment">// Dequeue: Menghapus elemen dari depan</span>
+    <span class="type">int</span> <span class="function">dequeue</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Queue kosong!"</span>);
+        }
+        
+        <span class="type">Node</span>* temp = front;
+        <span class="type">int</span> value = front-&gt;data;
+        front = front-&gt;next;  <span class="comment">// Front bergeser ke node berikutnya</span>
+        
+        <span class="keyword">if</span> (front == <span class="keyword">nullptr</span>) {
+            rear = <span class="keyword">nullptr</span>;  <span class="comment">// Jika queue jadi kosong</span>
+        }
+        
+        <span class="keyword">delete</span> temp;
+        count--;
+        cout &lt;&lt; <span class="string">"Dequeued "</span> &lt;&lt; value &lt;&lt; <span class="string">" dari queue\n"</span>;
+        <span class="keyword">return</span> value;
+    }
+
+    <span class="comment">// peek: Lihat elemen depan</span>
+    <span class="type">int</span> <span class="function">peek</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            <span class="keyword">throw</span> underflow_error(<span class="string">"Queue kosong!"</span>);
+        }
+        <span class="keyword">return</span> front-&gt;data;
+    }
+
+    <span class="comment">// isEmpty: Cek queue kosong</span>
+    <span class="type">bool</span> <span class="function">isEmpty</span>() {
+        <span class="keyword">return</span> front == <span class="keyword">nullptr</span>;
+    }
+
+    <span class="comment">// size: Ukuran queue</span>
+    <span class="type">int</span> <span class="function">size</span>() {
+        <span class="keyword">return</span> count;
+    }
+
+    <span class="comment">// display: Tampilkan queue</span>
+    <span class="type">void</span> <span class="function">display</span>() {
+        <span class="keyword">if</span> (<span class="function">isEmpty</span>()) {
+            cout &lt;&lt; <span class="string">"Queue kosong!\n"</span>;
+            <span class="keyword">return</span>;
+        }
+        cout &lt;&lt; <span class="string">"Queue: "</span>;
+        <span class="type">Node</span>* current = front;
+        <span class="keyword">while</span> (current != <span class="keyword">nullptr</span>) {
+            cout &lt;&lt; current-&gt;data &lt;&lt; <span class="string">" "</span>;
+            current = current-&gt;next;
+        }
+        cout &lt;&lt; <span class="string">"\n"</span>;
+    }
+};
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">QueueLinked</span> queue;
+
+    queue.<span class="function">enqueue</span>(<span class="number">100</span>);
+    queue.<span class="function">enqueue</span>(<span class="number">200</span>);
+    queue.<span class="function">enqueue</span>(<span class="number">300</span>);
+    queue.<span class="function">display</span>();
+
+    queue.<span class="function">dequeue</span>();
+    queue.<span class="function">display</span>();
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Applications -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon" style="background: linear-gradient(135deg, #ffe66d, #ff6b6b);">🚀</span>
+                Aplikasi Real-World
+            </h2>
+            <div class="dual-column">
+                <div>
+                    <h3 style="color: var(--accent-stack); margin-bottom: 20px;">Stack Applications</h3>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li><strong>Function Call Stack:</strong> Menyimpan alamat return saat fungsi dipanggil</li>
+                        <li><strong>Undo/Redo:</strong> Text editors menyimpan history perubahan</li>
+                        <li><strong>Browser History:</strong> Tombol back/forward</li>
+                        <li><strong>Expression Evaluation:</strong> Parsing dan evaluasi ekspresi matematika</li>
+                        <li><strong>Backtracking:</strong> Maze solving, sudoku solver</li>
+                        <li><strong>Syntax Checking:</strong> Mencocokkan kurung dalam compiler</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent-queue); margin-bottom: 20px;">Queue Applications</h3>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li><strong>CPU Scheduling:</strong> Round-robin scheduling dalam OS</li>
+                        <li><strong>Print Spooling:</strong> Mengatur urutan dokumen yang akan dicetak</li>
+                        <li><strong>BFS (Breadth-First Search):</strong> Graph traversal</li>
+                        <li><strong>Network Packet:</strong> Buffering data dalam jaringan</li>
+                        <li><strong>Asynchronous Data Transfer:</strong> IO buffers</li>
+                        <li><strong>Customer Service:</strong> Sistem ticketing dan antrian</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complexity Analysis -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon" style="background: linear-gradient(135deg, #95e1d3, #4ecdc4);">⏱️</span>
+                Analisis Kompleksitas
+            </h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Operasi</th>
+                        <th>Stack (Array)</th>
+                        <th>Stack (Linked List)</th>
+                        <th>Queue (Array)</th>
+                        <th>Queue (Linked List)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Push/Enqueue</strong></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pop/Dequeue</strong></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peek/Front</strong></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-stack">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                        <td><span class="highlight-queue">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Space Complexity</strong></td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="info-card" style="margin-top: 30px;">
+                <h3>💡 Catatan Penting</h3>
+                <p>
+                    Semua operasi dasar pada Stack dan Queue memiliki kompleksitas waktu O(1), yang berarti sangat efisien. 
+                    Perbedaan utama antara implementasi Array dan Linked List adalah pada fleksibilitas ukuran - 
+                    Array memiliki ukuran tetap, sedangkan Linked List dapat tumbuh dinamis.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🎓 Dibuat untuk pembelajaran Struktur Data dan Algoritma C++</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Semoga bermanfaat dalam perjalanan belajar Anda!</p>
+    </footer>
+
+    <script>
+        // Stack Visualization
+        let stackArray = [];
+        let stackCounter = 1;
+
+        function pushStack() {
+            if (stackArray.length >= 5) {
+                updateStackInfo("Stack penuh! Maksimal 5 elemen.");
+                return;
+            }
+            stackArray.push(stackCounter++);
+            renderStack();
+            updateStackInfo(`Pushed ${stackCounter - 1}. Stack size: ${stackArray.length}`);
+        }
+
+        function popStack() {
+            if (stackArray.length === 0) {
+                updateStackInfo("Stack kosong! Tidak ada yang bisa di-pop.");
+                return;
+            }
+            const popped = stackArray.pop();
+            renderStack();
+            updateStackInfo(`Popped ${popped}. Stack size: ${stackArray.length}`);
+        }
+
+        function peekStack() {
+            if (stackArray.length === 0) {
+                updateStackInfo("Stack kosong!");
+                return;
+            }
+            updateStackInfo(`Top element: ${stackArray[stackArray.length - 1]}`);
+        }
+
+        function clearStack() {
+            stackArray = [];
+            stackCounter = 1;
+            renderStack();
+            updateStackInfo("Stack dikosongkan!");
+        }
+
+        function renderStack() {
+            const visual = document.getElementById('stackVisual');
+            visual.innerHTML = '';
+            stackArray.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'stack-item';
+                div.textContent = item;
+                div.style.animationDelay = `${index * 0.1}s`;
+                visual.appendChild(div);
+            });
+        }
+
+        function updateStackInfo(message) {
+            document.getElementById('stackInfo').textContent = message;
+        }
+
+        // Queue Visualization
+        let queueArray = [];
+        let queueCounter = 1;
+
+        function enqueue() {
+            if (queueArray.length >= 5) {
+                updateQueueInfo("Queue penuh! Maksimal 5 elemen.");
+                return;
+            }
+            queueArray.push(queueCounter++);
+            renderQueue();
+            updateQueueInfo(`Enqueued ${queueCounter - 1}. Queue size: ${queueArray.length}`);
+        }
+
+        function dequeue() {
+            if (queueArray.length === 0) {
+                updateQueueInfo("Queue kosong! Tidak ada yang bisa di-dequeue.");
+                return;
+            }
+            const dequeued = queueArray.shift();
+            renderQueue();
+            updateQueueInfo(`Dequeued ${dequeued}. Queue size: ${queueArray.length}`);
+        }
+
+        function frontQueue() {
+            if (queueArray.length === 0) {
+                updateQueueInfo("Queue kosong!");
+                return;
+            }
+            updateQueueInfo(`Front element: ${queueArray[0]}`);
+        }
+
+        function clearQueue() {
+            queueArray = [];
+            queueCounter = 1;
+            renderQueue();
+            updateQueueInfo("Queue dikosongkan!");
+        }
+
+        function renderQueue() {
+            const visual = document.getElementById('queueVisual');
+            visual.innerHTML = '';
+            queueArray.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'queue-item';
+                div.textContent = item;
+                div.style.animationDelay = `${index * 0.1}s`;
+                visual.appendChild(div);
+            });
+        }
+
+        function updateQueueInfo(message) {
+            document.getElementById('queueInfo').textContent = message;
+        }
+
+        // Copy Code Function
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const code = codeElement.textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                btn.style.borderColor = 'var(--accent-queue)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.borderColor = 'var(--accent-stack)';
+                }, 2000);
+            });
+        }
+
+        // Initialize
+        updateStackInfo("Klik tombol PUSH untuk menambah elemen!");
+        updateQueueInfo("Klik tombol ENQUEUE untuk menambah elemen!");
+    </script>
+</body>
+</html>

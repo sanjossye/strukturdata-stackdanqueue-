@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack - Data Structure Tutorial</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/css/stack.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="nav-brand">
+                <i data-lucide="book-open"></i>
+                STACK
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="stack.html" class="active">Stack</a>
+                <a href="queue.html">Queue</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1>STACK</h1>
+            <p>Last In, First Out (LIFO) - Struktur data tumpukan seperti menumpuk piring</p>
+        </div>
+
+        <!-- Video Section dengan Thumbnail -->
+        <div class="section">
+            <h2 class="section-title">Video Penjelasan Stack</h2>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- Video dengan thumbnail -->
+                    <div class="video-thumbnail" id="videoThumbnail" onclick="playVideo()">
+                        <img src="image/stack.jpg" alt="Stack Video Thumbnail" class="thumbnail-image">
+                        <div class="play-overlay">
+                            <div class="play-button">
+                                <i data-lucide="play" class="play-icon"></i>
+                            </div>
+                            <p class="play-text">Klik untuk memutar video</p>
+                        </div>
+                    </div>
+
+                    <!-- Video element (hidden by default) -->
+                    <video id="stackVideo" controls class="hidden-video">
+                        <source src="video/stack.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung elemen video.
+                    </video>
+                </div>
+                <div class="video-description">
+                    <h4>
+                        <i data-lucide="video"></i>
+                        Tutorial Visual Stack
+                    </h4>
+                    <p>Video ini menjelaskan konsep dasar Stack dengan analogi yang mudah dipahami. Anda akan melihat bagaimana operasi PUSH dan POP bekerja dalam struktur data Stack.</p>
+
+                    <div class="video-keypoints">
+                        <h5>Yang akan dipelajari:</h5>
+                        <p><i data-lucide="check-circle"></i> Penjelasan konsep LIFO (Last In First Out)</p>
+                        <p><i data-lucide="check-circle"></i> Demonstrasi operasi Push dan Pop</p>
+                        <p><i data-lucide="check-circle"></i> Contoh implementasi dalam program</p>
+                        <p><i data-lucide="check-circle"></i> Aplikasi Stack di dunia nyata</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="section">
+            <h2 class="section-title">Visualisasi Interaktif</h2>
+            <div class="visualization">
+                <div class="stack-container" id="stackVisual"></div>
+                <div class="controls">
+                    <button onclick="push()">
+                        <i data-lucide="arrow-up"></i>
+                        PUSH
+                    </button>
+                    <button onclick="pop()">
+                        <i data-lucide="arrow-down"></i>
+                        POP
+                    </button>
+                    <button onclick="peek()">
+                        <i data-lucide="eye"></i>
+                        PEEK
+                    </button>
+                    <button onclick="display()">
+                        <i data-lucide="bar-chart-3"></i>
+                        DISPLAY
+                    </button>
+                    <button onclick="clear()">
+                        <i data-lucide="trash-2"></i>
+                        CLEAR
+                    </button>
+                </div>
+                <div class="info-display">
+                    <p id="info">Klik PUSH untuk menambahkan elemen!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Concept Section -->
+        <div class="section">
+            <h2 class="section-title">Konsep STACK</h2>
+            <div class="description">
+                <h4>
+                    <i data-lucide="target"></i>
+                    Apa itu Stack?
+                </h4>
+                <p>
+                    Stack adalah struktur data linear yang mengikuti prinsip <strong>LIFO (Last In, First Out)</strong>. 
+                    Bayangkan tumpukan piring - piring yang terakhir ditaruh di atas adalah piring yang pertama diambil.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="inbox"></i>
+                        Operasi Utama
+                    </h4>
+                    <p><strong>Push:</strong> Menambahkan elemen ke puncak stack</p>
+                    <p><strong>Pop:</strong> Menghapus elemen dari puncak stack</p>
+                    <p><strong>Peek/Top:</strong> Melihat elemen puncak tanpa menghapus</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="zap"></i>
+                        Karakteristik
+                    </h4>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Akses hanya dari satu ujung (TOP)
+                    </p>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Operasi O(1) untuk push, pop, peek
+                    </p>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Implementasi: Array atau Linked List
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operations Code -->
+        <div class="section">
+            <h2 class="section-title">Implementasi Operasi Stack</h2>
+
+            <!-- PUSH Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('push')">
+                    <div class="code-title">
+                        <h3>PUSH Operation</h3>
+                        <span class="code-label">INSERT</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header" onclick="event.stopPropagation(); copyCodeFromHeader('push-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="push-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// PUSH: Menambahkan elemen ke atas stack</span>
+<span class="type">void</span> <span class="function">push</span>(<span class="type">int</span> data) {
+    <span class="comment">// Cek apakah stack penuh</span>
+    <span class="keyword">if</span> (top == MAX - <span class="number">1</span>) {
+        cout &lt;&lt; <span class="string">"penuh"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Increment top lalu masukkan data</span>
+        top++;
+        stack[top] = data;
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan PUSH
+                        </h4>
+                        <p>
+                            Operasi PUSH menambahkan elemen baru ke puncak stack. Sebelum menambah elemen, 
+                            kita harus memastikan stack tidak penuh.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah <code>top == MAX - 1</code> (stack penuh)</li>
+                            <li><strong>Step 2:</strong> Jika tidak penuh, increment <code>top++</code></li>
+                            <li><strong>Step 3:</strong> Masukkan data di posisi <code>stack[top]</code></li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(1)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- POP Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('pop')">
+                    <div class="code-title">
+                        <h3>POP Operation</h3>
+                        <span class="code-label">DELETE</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header" onclick="event.stopPropagation(); copyCodeFromHeader('pop-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="pop-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// POP: Menghapus elemen teratas dari stack</span>
+<span class="type">void</span> <span class="function">pop</span>() {
+    <span class="comment">// Cek apakah stack kosong</span>
+    <span class="keyword">if</span> (top == <span class="number">-1</span>) {
+        cout &lt;&lt; <span class="string">"kosong"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Tampilkan elemen yang keluar</span>
+        cout &lt;&lt; <span class="string">"keluar: "</span> &lt;&lt; stack[top] &lt;&lt; endl;
+        <span class="comment">// Decrement top</span>
+        top--;
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan POP
+                        </h4>
+                        <p>
+                            Operasi POP menghapus elemen dari puncak stack. 
+                            Kita harus memastikan stack tidak kosong sebelum melakukan pop.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah <code>top == -1</code> (stack kosong)</li>
+                            <li><strong>Step 2:</strong> Jika tidak kosong, tampilkan <code>stack[top]</code></li>
+                            <li><strong>Step 3:</strong> Decrement <code>top--</code> untuk menghapus</li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(1)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISPLAY Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('display')">
+                    <div class="code-title">
+                        <h3>TAMPILAN Operation</h3>
+                        <span class="code-label">DISPLAY</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header" onclick="event.stopPropagation(); copyCodeFromHeader('display-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="display-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// TAMPILAN: Menampilkan semua elemen dalam stack</span>
+<span class="type">void</span> <span class="function">tampilan</span>() {
+    <span class="comment">// Cek apakah stack kosong</span>
+    <span class="keyword">if</span> (top == <span class="number">-1</span>) {
+        cout &lt;&lt; <span class="string">"kosong"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Tampilkan dari bottom ke top (index 0 sampai top)</span>
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt;= top; i++) {
+            cout &lt;&lt; stack[i] &lt;&lt; <span class="string">" "</span>;
+        }
+        cout &lt;&lt; endl;
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan TAMPILAN
+                        </h4>
+                        <p>
+                            Fungsi TAMPILAN menampilkan semua elemen dalam stack dari bottom ke top. 
+                            Ini membantu kita melihat isi stack secara keseluruhan.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah <code>top == -1</code> (kosong)</li>
+                            <li><strong>Step 2:</strong> Loop dari <code>i = 0</code> sampai <code>i <= top</code></li>
+                            <li><strong>Step 3:</strong> Tampilkan setiap <code>stack[i]</code></li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(n)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FULL IMPLEMENTATION -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('full')">
+                    <div class="code-title">
+                        <h3>Complete Stack Implementation</h3>
+                        <span class="code-label">FULL CODE</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header" onclick="event.stopPropagation(); copyCodeFromHeader('full-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="full-content">
+                    <div class="code-block">
+                        <pre><code><span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+<span class="keyword">#define</span> MAX <span class="number">5</span>
+
+<span class="type">int</span> stack[MAX];
+<span class="type">int</span> top = <span class="number">-1</span>;
+
+<span class="comment">// PUSH: Menambahkan elemen ke stack</span>
+<span class="type">void</span> <span class="function">push</span>(<span class="type">int</span> data) {
+    <span class="keyword">if</span> (top == MAX - <span class="number">1</span>) {
+        cout &lt;&lt; <span class="string">"penuh"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        top++;
+        stack[top] = data;
+    }
+}
+
+<span class="comment">// POP: Menghapus elemen dari stack</span>
+<span class="type">void</span> <span class="function">pop</span>() {
+    <span class="keyword">if</span> (top == <span class="number">-1</span>) {
+        cout &lt;&lt; <span class="string">"kosong"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        cout &lt;&lt; <span class="string">"keluar: "</span> &lt;&lt; stack[top] &lt;&lt; endl;
+        top--;
+    }
+}
+
+<span class="comment">// TAMPILAN: Menampilkan semua elemen stack</span>
+<span class="type">void</span> <span class="function">tampilan</span>() {
+    <span class="keyword">if</span> (top == <span class="number">-1</span>) {
+        cout &lt;&lt; <span class="string">"kosong"</span> &lt;&lt; endl;
+    }
+    <span class="keyword">else</span> {
+        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt;= top; i++) {
+            cout &lt;&lt; stack[i] &lt;&lt; <span class="string">" "</span>;
+        }
+        cout &lt;&lt; endl;
+    }
+}
+
+<span class="comment">// Main function - Testing</span>
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="function">push</span>(<span class="number">10</span>);
+    <span class="function">push</span>(<span class="number">20</span>);
+    <span class="function">push</span>(<span class="number">30</span>);
+    <span class="function">tampilan</span>();
+    
+    <span class="function">pop</span>();
+    <span class="function">tampilan</span>();
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Complete Implementation
+                        </h4>
+                        <p>
+                            Ini adalah implementasi lengkap Stack menggunakan Array global dalam C++. 
+                            Implementasi ini sederhana dan mudah dipahami dengan menggunakan variabel global.
+                        </p>
+                        <ul>
+                            <li><strong>Array:</strong> <code>int stack[MAX]</code> untuk menyimpan data</li>
+                            <li><strong>Top:</strong> <code>int top = -1</code> sebagai pointer puncak</li>
+                            <li><strong>MAX:</strong> Konstanta untuk ukuran maksimal stack</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications -->
+        <div class="section">
+            <h2 class="section-title">Aplikasi Stack</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="repeat"></i>
+                        Function Call Stack
+                    </h4>
+                    <p>Setiap program menggunakan stack untuk melacak pemanggilan fungsi dan local variables.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="rotate-ccw"></i>
+                        Undo/Redo
+                    </h4>
+                    <p>Text editor dan aplikasi menggunakan stack untuk menyimpan history perubahan.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="calculator"></i>
+                        Expression Evaluation
+                    </h4>
+                    <p>Parsing dan evaluasi ekspresi matematika (infix, postfix, prefix).</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="arrow-left"></i>
+                        Browser History
+                    </h4>
+                    <p>Tombol back/forward di browser menggunakan dua stack.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            <i data-lucide="graduation-cap"></i>
+            Stack Data Structure Tutorial
+        </p>
+        <p style="margin-top: 10px;">Dibuat untuk pembelajaran Struktur Data C++</p>
+        <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.5;">
+            <i data-lucide="copyright" style="width: 0.9rem; height: 0.9rem;"></i>
+            2024 San Jossye Sitanggang
+        </p>
+    </footer>
+
+    <script>
+        // Stack Implementation
+        let stack = [];
+        let counter = 1;
+        const MAX_SIZE = 6;
+
+        function updateDisplay() {
+            const container = document.getElementById('stackVisual');
+            container.innerHTML = '';
+            
+            stack.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'stack-item';
+                if (index === stack.length - 1) {
+                    div.className += ' top-item';
+                }
+                div.textContent = item;
+                container.appendChild(div);
+            });
+        }
+
+        function updateInfo(message) {
+            document.getElementById('info').innerHTML = message;
+        }
+
+        function push() {
+            if (stack.length >= MAX_SIZE) {
+                updateInfo('<i data-lucide="x-circle"></i> Stack Overflow! Stack sudah penuh (max 6 elemen)');
+                lucide.createIcons();
+                return;
+            }
+            stack.push(counter++);
+            updateDisplay();
+            updateInfo(`<i data-lucide="check-circle"></i> Pushed ${counter - 1}. Stack size: ${stack.length}`);
+            lucide.createIcons();
+        }
+
+        function pop() {
+            if (stack.length === 0) {
+                updateInfo('<i data-lucide="x-circle"></i> Stack Underflow! Stack kosong');
+                lucide.createIcons();
+                return;
+            }
+            const popped = stack.pop();
+            updateDisplay();
+            updateInfo(`<i data-lucide="check-circle"></i> Popped ${popped}. Stack size: ${stack.length}`);
+            lucide.createIcons();
+        }
+
+        function peek() {
+            if (stack.length === 0) {
+                updateInfo('<i data-lucide="x-circle"></i> Stack kosong! Tidak ada elemen');
+                lucide.createIcons();
+                return;
+            }
+            updateInfo(`<i data-lucide="eye"></i> Top element: ${stack[stack.length - 1]}`);
+            lucide.createIcons();
+        }
+
+        function display() {
+            if (stack.length === 0) {
+                updateInfo('<i data-lucide="bar-chart-3"></i> Stack kosong!');
+                lucide.createIcons();
+                return;
+            }
+            updateInfo(`<i data-lucide="bar-chart-3"></i> Stack (bottom→top): ${stack.join(' → ')} | Size: ${stack.length}`);
+            lucide.createIcons();
+        }
+
+        function clear() {
+            stack = [];
+            counter = 1;
+            updateDisplay();
+            updateInfo('<i data-lucide="trash-2"></i> Stack dikosongkan!');
+            lucide.createIcons();
+        }
+
+        // Code Dropdown
+        function toggleCode(id) {
+            const content = document.getElementById(id + '-content');
+            const header = event.currentTarget;
+            
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Copy Code from header button
+        function copyCodeFromHeader(elementId) {
+            const element = document.getElementById(elementId);
+            const code = element.querySelector('code').textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target.closest('.copy-btn-header');
+                const icon = btn.querySelector('i');
+                const originalIcon = icon.getAttribute('data-lucide');
+                
+                // Change to check icon
+                icon.setAttribute('data-lucide', 'check');
+                lucide.createIcons();
+                btn.style.background = 'var(--success)';
+                btn.style.color = 'white';
+                
+                setTimeout(() => {
+                    icon.setAttribute('data-lucide', originalIcon);
+                    lucide.createIcons();
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Video Play Function
+        function playVideo() {
+            const videoWrapper = document.getElementById('videoThumbnail').parentElement;
+            const videoElement = document.getElementById('stackVideo');
+            const thumbnail = document.getElementById('videoThumbnail');
+
+            // Add playing class to wrapper
+            videoWrapper.classList.add('video-playing');
+
+            // Show and play video
+            videoElement.style.display = 'block';
+            thumbnail.style.display = 'none';
+
+            // Play the video
+            videoElement.play().catch(error => {
+                console.error('Error playing video:', error);
+                // Fallback if autoplay is blocked
+                videoElement.controls = true;
+            });
+        }
+
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            updateInfo('Klik PUSH untuk menambahkan elemen!');
+        });
+    </script>
+</body>
+</html>

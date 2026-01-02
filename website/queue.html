@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue - Data Structure Tutorial</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="asset/css/queue.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="nav-brand">
+                <i data-lucide="list-ordered"></i>
+                QUEUE
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="stack.html">Stack</a>
+                <a href="queue.html" class="active">Queue</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1>QUEUE</h1>
+            <p>First In, First Out (FIFO) - Struktur data antrian seperti antrian di kasir</p>
+        </div>
+
+
+        <!-- Video Section -->
+        <div class="section">
+            <h2 class="section-title">Video Penjelasan Queue</h2>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- Video dengan thumbnail -->
+                    <div class="video-thumbnail" id="videoThumbnail" onclick="playVideo()">
+                        <img src="image/queue.jpg" alt="Queue Video Thumbnail" class="thumbnail-image">
+                        <div class="play-overlay">
+                            <div class="play-button">
+                                <i data-lucide="play" class="play-icon"></i>
+                            </div>
+                            <p class="play-text">Klik untuk memutar video</p>
+                        </div>
+                    </div>
+
+                    <!-- Video element (hidden by default) -->
+                    <video id="queueVideo" controls class="hidden-video">
+                        <source src="video/queue.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung elemen video.
+                    </video>
+                </div>
+                <div class="video-description">
+                    <h4>
+                        <i data-lucide="video"></i>
+                        Tutorial Visual Queue
+                    </h4>
+                    <p>Video ini menjelaskan konsep dasar Queue dengan analogi yang mudah dipahami. Anda akan melihat
+                        bagaimana operasi ENQUEUE dan DEQUEUE bekerja dalam struktur data Queue.</p>
+
+                    <div class="video-keypoints">
+                        <h5>Yang akan dipelajari:</h5>
+                        <p><i data-lucide="check-circle"></i> Penjelasan konsep FIFO (First In First Out)</p>
+                        <p><i data-lucide="check-circle"></i> Demonstrasi operasi Enqueue dan Dequeue</p>
+                        <p><i data-lucide="check-circle"></i> Perbedaan antara Front dan Rear</p>
+                        <p><i data-lucide="check-circle"></i> Contoh implementasi dalam program</p>
+                    </div>               
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="section">
+            <h2 class="section-title">Visualisasi Interaktif</h2>
+            <div class="visualization">
+                <div class="queue-container" id="queueVisual"></div>
+                <div class="controls">
+                    <button onclick="enqueue()">
+                        <i data-lucide="arrow-right"></i>
+                        ENQUEUE
+                    </button>
+                    <button onclick="dequeue()">
+                        <i data-lucide="arrow-left"></i>
+                        DEQUEUE
+                    </button>
+                    <button onclick="front()">
+                        <i data-lucide="eye"></i>
+                        FRONT
+                    </button>
+                    <button onclick="display()">
+                        <i data-lucide="bar-chart-3"></i>
+                        DISPLAY
+                    </button>
+                    <button onclick="clear()">
+                        <i data-lucide="trash-2"></i>
+                        CLEAR
+                    </button>
+                </div>
+                <div class="info-display">
+                    <p id="info">Klik ENQUEUE untuk menambahkan elemen!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Concept Section -->
+        <div class="section">
+            <h2 class="section-title">Konsep QUEUE</h2>
+            <div class="description">
+                <h4>
+                    <i data-lucide="target"></i>
+                    Apa itu Queue?
+                </h4>
+                <p>
+                    Queue adalah struktur data linear yang mengikuti prinsip <strong>FIFO (First In, First
+                        Out)</strong>.
+                    Bayangkan antrian di kasir - orang yang datang pertama akan dilayani pertama.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="inbox"></i>
+                        Operasi Utama
+                    </h4>
+                    <p><strong>Enqueue:</strong> Menambahkan elemen di belakang (rear)</p>
+                    <p><strong>Dequeue:</strong> Menghapus elemen dari depan (front)</p>
+                    <p><strong>Display:</strong> Melihat semua elemen dalam queue</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="zap"></i>
+                        Karakteristik
+                    </h4>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Insert di REAR, Delete di FRONT
+                    </p>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Operasi O(1) untuk enqueue dan dequeue
+                    </p>
+                    <p>
+                        <i data-lucide="check"></i>
+                        Implementasi: Array atau Linked List
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operations Code -->
+        <div class="section">
+            <h2 class="section-title">Implementasi Operasi Queue</h2>
+
+            <!-- ENQUEUE Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('enqueue')">
+                    <div class="code-title">
+                        <h3>ENQUEUE Operation</h3>
+                        <span class="code-label">INSERT</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header"
+                            onclick="event.stopPropagation(); copyCodeFromHeader('enqueue-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="enqueue-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// ENQUEUE: Menambahkan elemen di belakang queue</span>
+<span class="type">void</span> <span class="function">enqueue</span>(<span class="type">int</span> data) {
+    <span class="comment">// Cek apakah queue penuh</span>
+    <span class="keyword">if</span> (rear == MAX - <span class="number">1</span>) {
+        cout &lt;&lt; <span class="string">"penuh"</span>;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Jika queue kosong, set front ke 0</span>
+        <span class="keyword">if</span> (front == <span class="number">-1</span>)
+            front = <span class="number">0</span>;
+        <span class="comment">// Increment rear dan masukkan data</span>
+        rear++;
+        queue[rear] = data;
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan ENQUEUE
+                        </h4>
+                        <p>
+                            Operasi ENQUEUE menambahkan elemen baru di belakang queue (rear).
+                            Sebelum menambah elemen, kita harus memastikan queue tidak penuh.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah <code>rear == MAX - 1</code> (queue penuh)</li>
+                            <li><strong>Step 2:</strong> Jika queue kosong (<code>front == -1</code>), set
+                                <code>front = 0</code>
+                            </li>
+                            <li><strong>Step 3:</strong> Increment <code>rear++</code></li>
+                            <li><strong>Step 4:</strong> Masukkan data di posisi <code>queue[rear]</code></li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(1)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEQUEUE Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('dequeue')">
+                    <div class="code-title">
+                        <h3>DEQUEUE Operation</h3>
+                        <span class="code-label">DELETE</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header"
+                            onclick="event.stopPropagation(); copyCodeFromHeader('dequeue-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="dequeue-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// DEQUEUE: Menghapus elemen dari depan queue</span>
+<span class="type">void</span> <span class="function">dequeue</span>() {
+    <span class="comment">// Cek apakah queue kosong</span>
+    <span class="keyword">if</span> (front == <span class="number">-1</span> || front &gt; rear) {
+        cout &lt;&lt; <span class="string">"kosong"</span>;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Increment front untuk menghapus elemen</span>
+        front++;
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan DEQUEUE
+                        </h4>
+                        <p>
+                            Operasi DEQUEUE menghapus elemen dari depan queue (front).
+                            Kita cek apakah queue kosong sebelum melakukan dequeue.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah <code>front == -1</code> atau
+                                <code>front > rear</code> (queue kosong)
+                            </li>
+                            <li><strong>Step 2:</strong> Jika tidak kosong, increment <code>front++</code></li>
+                            <li><strong>Catatan:</strong> Elemen tidak benar-benar dihapus dari array, hanya pointer
+                                front yang bergerak</li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(1)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISPLAY Operation -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('display')">
+                    <div class="code-title">
+                        <h3>DISPLAY Operation</h3>
+                        <span class="code-label">VIEW</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header"
+                            onclick="event.stopPropagation(); copyCodeFromHeader('display-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="display-content">
+                    <div class="code-block">
+                        <pre><code><span class="comment">// DISPLAY: Menampilkan semua elemen dalam queue</span>
+<span class="type">void</span> <span class="function">display</span>() {
+    <span class="comment">// Cek apakah queue kosong</span>
+    <span class="keyword">if</span> (front == <span class="number">-1</span> || front &gt; rear) {
+        cout &lt;&lt; <span class="string">"kosong"</span>;
+    }
+    <span class="keyword">else</span> {
+        <span class="comment">// Tampilkan dari front ke rear</span>
+        <span class="keyword">for</span> (<span class="type">int</span> i = front; i &lt;= rear; i++) {
+            cout &lt;&lt; queue[i] &lt;&lt; endl;
+        }
+    }
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Penjelasan DISPLAY
+                        </h4>
+                        <p>
+                            Fungsi DISPLAY menampilkan semua elemen dalam queue dari front ke rear.
+                            Ini membantu kita melihat isi queue secara keseluruhan.
+                        </p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Cek apakah queue kosong (<code>front == -1</code> atau
+                                <code>front > rear</code>)
+                            </li>
+                            <li><strong>Step 2:</strong> Loop dari <code>i = front</code> sampai <code>i <= rear</code>
+                            </li>
+                            <li><strong>Step 3:</strong> Tampilkan setiap <code>queue[i]</code></li>
+                        </ul>
+                        <span class="complexity">Time Complexity: O(n)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FULL IMPLEMENTATION -->
+            <div class="code-dropdown">
+                <div class="code-header" onclick="toggleCode('full')">
+                    <div class="code-title">
+                        <h3>Complete Queue Implementation</h3>
+                        <span class="code-label">FULL CODE</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="copy-btn-header"
+                            onclick="event.stopPropagation(); copyCodeFromHeader('full-content')" title="Copy Code">
+                            <i data-lucide="clipboard"></i>
+                        </button>
+                        <span class="dropdown-icon">
+                            <i data-lucide="chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="code-content" id="full-content">
+                    <div class="code-block">
+                        <pre><code><span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">using namespace</span> <span class="type">std</span>;
+
+<span class="keyword">#define</span> MAX <span class="number">5</span>
+
+<span class="type">int</span> queue[MAX];
+<span class="type">int</span> front = <span class="number">-1</span>, rear = <span class="number">-1</span>;
+
+<span class="comment">// ENQUEUE: Menambahkan elemen ke queue</span>
+<span class="type">void</span> <span class="function">enqueue</span>(<span class="type">int</span> data) {
+    <span class="keyword">if</span> (rear == MAX - <span class="number">1</span>) {
+        cout &lt;&lt; <span class="string">"penuh"</span>;
+    }
+    <span class="keyword">else</span> {
+        <span class="keyword">if</span> (front == <span class="number">-1</span>)
+            front = <span class="number">0</span>;
+        rear++;
+        queue[rear] = data;
+    }
+}
+
+<span class="comment">// DEQUEUE: Menghapus elemen dari queue</span>
+<span class="type">void</span> <span class="function">dequeue</span>() {
+    <span class="keyword">if</span> (front == <span class="number">-1</span> || front &gt; rear) {
+        cout &lt;&lt; <span class="string">"kosong"</span>;
+    }
+    <span class="keyword">else</span> {
+        front++;
+    }
+}
+
+<span class="comment">// DISPLAY: Menampilkan semua elemen queue</span>
+<span class="type">void</span> <span class="function">display</span>() {
+    <span class="keyword">if</span> (front == <span class="number">-1</span> || front &gt; rear) {
+        cout &lt;&lt; <span class="string">"kosong"</span>;
+    }
+    <span class="keyword">else</span> {
+        <span class="keyword">for</span> (<span class="type">int</span> i = front; i &lt;= rear; i++) {
+            cout &lt;&lt; queue[i] &lt;&lt; endl;
+        }
+    }
+}
+
+<span class="comment">// Main function - Testing</span>
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="function">enqueue</span>(<span class="number">1</span>);
+    <span class="function">enqueue</span>(<span class="number">2</span>);
+    <span class="function">enqueue</span>(<span class="number">3</span>);
+
+    <span class="function">dequeue</span>();
+    <span class="function">display</span>();
+
+    <span class="keyword">return</span> <span class="number">0</span>;
+}</code></pre>
+                    </div>
+                    <div class="description">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Complete Implementation
+                        </h4>
+                        <p>
+                            Ini adalah implementasi lengkap Queue menggunakan Array global dalam C++.
+                            Implementasi ini sederhana dan mudah dipahami dengan menggunakan variabel global.
+                        </p>
+                        <ul>
+                            <li><strong>Array:</strong> <code>int queue[MAX]</code> untuk menyimpan data</li>
+                            <li><strong>Front:</strong> <code>int front = -1</code> sebagai pointer depan</li>
+                            <li><strong>Rear:</strong> <code>int rear = -1</code> sebagai pointer belakang</li>
+                            <li><strong>MAX:</strong> Konstanta untuk ukuran maksimal queue</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications -->
+        <div class="section">
+            <h2 class="section-title">Aplikasi Queue</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="settings"></i>
+                        CPU Scheduling
+                    </h4>
+                    <p>Sistem operasi menggunakan queue untuk scheduling proses (Round-robin, FCFS).</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="printer"></i>
+                        Print Spooling
+                    </h4>
+                    <p>Queue mengatur dokumen yang akan dicetak sesuai urutan kedatangan.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="search"></i>
+                        BFS Algorithm
+                    </h4>
+                    <p>Breadth-First Search menggunakan queue untuk graph/tree traversal.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <i data-lucide="globe"></i>
+                        Network Buffering
+                    </h4>
+                    <p>Data packets diatur dalam queue untuk transfer yang terorganisir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            <i data-lucide="graduation-cap"></i>
+            Queue Data Structure Tutorial
+        </p>
+        <p style="margin-top: 10px;">Dibuat untuk pembelajaran Struktur Data C++</p>
+        <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.5;">
+            <i data-lucide="copyright" style="width: 0.9rem; height: 0.9rem;"></i>
+            2024 San Jossye Sitanggang
+        </p>
+    </footer>
+
+    <script>
+        // Queue Implementation
+        let queue = [];
+        let counter = 1;
+        const MAX_SIZE = 6;
+
+        function updateDisplay() {
+            const container = document.getElementById('queueVisual');
+            container.innerHTML = '';
+
+            queue.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'queue-item';
+                if (index === 0) {
+                    div.className += ' front-item';
+                }
+                if (index === queue.length - 1) {
+                    div.className += ' rear-item';
+                }
+                div.textContent = item;
+                container.appendChild(div);
+            });
+        }
+
+        function updateInfo(message) {
+            document.getElementById('info').innerHTML = message;
+        }
+
+        function enqueue() {
+            if (queue.length >= MAX_SIZE) {
+                updateInfo('<i data-lucide="x-circle"></i> Queue Overflow! Queue sudah penuh (max 6 elemen)');
+                lucide.createIcons();
+                return;
+            }
+            queue.push(counter++);
+            updateDisplay();
+            updateInfo(`<i data-lucide="check-circle"></i> Enqueued ${counter - 1}. Queue size: ${queue.length}`);
+            lucide.createIcons();
+        }
+
+        function dequeue() {
+            if (queue.length === 0) {
+                updateInfo('<i data-lucide="x-circle"></i> Queue Underflow! Queue kosong');
+                lucide.createIcons();
+                return;
+            }
+            const dequeued = queue.shift();
+            updateDisplay();
+            updateInfo(`<i data-lucide="check-circle"></i> Dequeued ${dequeued}. Queue size: ${queue.length}`);
+            lucide.createIcons();
+        }
+
+        function front() {
+            if (queue.length === 0) {
+                updateInfo('<i data-lucide="x-circle"></i> Queue kosong! Tidak ada elemen');
+                lucide.createIcons();
+                return;
+            }
+            updateInfo(`<i data-lucide="eye"></i> Front element: ${queue[0]} | Rear element: ${queue[queue.length - 1]}`);
+            lucide.createIcons();
+        }
+
+        function display() {
+            if (queue.length === 0) {
+                updateInfo('<i data-lucide="bar-chart-3"></i> Queue kosong!');
+                lucide.createIcons();
+                return;
+            }
+            updateInfo(`<i data-lucide="bar-chart-3"></i> Queue (front→rear): ${queue.join(' → ')} | Size: ${queue.length}`);
+            lucide.createIcons();
+        }
+
+        function clear() {
+            queue = [];
+            counter = 1;
+            updateDisplay();
+            updateInfo('<i data-lucide="trash-2"></i> Queue dikosongkan!');
+            lucide.createIcons();
+        }
+
+        // Code Dropdown
+        function toggleCode(id) {
+            const content = document.getElementById(id + '-content');
+            const header = event.currentTarget;
+
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Copy Code from header button
+        function copyCodeFromHeader(elementId) {
+            const element = document.getElementById(elementId);
+            const code = element.querySelector('code').textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target.closest('.copy-btn-header');
+                const icon = btn.querySelector('i');
+                const originalIcon = icon.getAttribute('data-lucide');
+
+                // Change to check icon
+                icon.setAttribute('data-lucide', 'check');
+                lucide.createIcons();
+                btn.style.background = 'var(--success)';
+                btn.style.color = 'white';
+
+                setTimeout(() => {
+                    icon.setAttribute('data-lucide', originalIcon);
+                    lucide.createIcons();
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+        // Video Play Function
+        function playVideo() {
+            const videoWrapper = document.getElementById('videoThumbnail').parentElement;
+            const videoElement = document.getElementById('queueVideo');
+            const thumbnail = document.getElementById('videoThumbnail');
+
+            // Add playing class to wrapper
+            videoWrapper.classList.add('video-playing');
+
+            // Show and play video
+            videoElement.style.display = 'block';
+            thumbnail.style.display = 'none';
+
+            // Play the video
+            videoElement.play().catch(error => {
+                console.error('Error playing video:', error);
+                // Fallback if autoplay is blocked
+                videoElement.controls = true;
+            });
+        }
+
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', function () {
+            lucide.createIcons();
+            updateInfo('Klik ENQUEUE untuk menambahkan elemen!');
+        });
+    </script>
+
+</body>
+
+</html>
